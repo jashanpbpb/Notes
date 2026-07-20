@@ -1,0 +1,84 @@
+# Introduction
+- Protocol: system of rules / guidelines using same language and behaviours
+- Protocol Suite: collection of related protocols.
+- Architecture / Reference Model: design the specifies how various protocols of protocol Suite relate to each other and
+  divide up tasks
+- TCP/IP originates from ARM (ARPANET Reference Model) which was influenced by packet-switching.
+- TCP/IP architecture evolved from tech that solved interconnection of multiple different packet-switched networks
+(Gateway / Router used to achieve this)
+- as it interconnected networks was called catenet (as concatenated network) and later called inter-network
+
+# Architectural Principles
+- TCP/IP provides bases for Internet
+- Internet and WWW are NOT interchangeable. Internet provides ability to provide basic communication between computers.
+  WWW is an application that uses the _Internet_ for communication
+- primary goal: internet architecture should be able to interconnect multiple networks and multiple activities should be
+  able to run simultaneously on the interconnected network.
+
+
+
+# Packets, Connections and Datagrams
+- Packet-Switching: dividing the data into 'chunks' (packets), sending through a network independently. Chunks from
+different sender can be mixed together and pulled apart later, which is called 'Multiplexing'.
+- Chunks can be moved from one network switch to another on way to destination.
+- Chunks are resilient to physical attacks as path of network can be changed. (unlike telephone networks)
+- Incoming packets are stored in _buffer memory_ or queue and processed first-come-first-serve (FCFS) also called First-in-First-out (FIFO) (simplest method of scheduling) 
+- Multiplexing types:
+  1)  statistical multiplexing 
+    - simplest
+    - high utilization of traffic
+    - low predictability
+  2)  time-division multiplexing 
+  3)  static multiplexing 
+  (reserve certain time and resource for each connection in case of both time-division and static multiplexing)
+
+## connection-oriented network:
+  - like X.25 protocol
+  - some info or `state` is stored in each switch 
+  - `logical channel identifer` (LCI) or `Logical channel number` (LCN): it is small overhead information to provide index number in `state table`
+  - Per-flow state is used in conjunction with LCI or LCN to determine next switch in the `Virtual Circuit`
+  - Per-Flow state is established prior to data exchange
+>[!Note] Flow is a Sequence of packets from source to destination; per flow state means 'state' saved on switch to identify packet flow
+## Datagram
+- all info about the source and destination resides in the packet itself.
+- packet end and start are also contained in the packet
+- aided in connectionless networks
+- no need for complicated signaling protocol
+- message boundaries or record markers: byte offset between one packet and another
+
+# End-to-End Argument and Fate Sharing
+- End points of communication (ie applications) must provide Error Handling, encryption, delivery acknowledgment not by low level 
+- "dumb" network "smart" systems
+- the actual protocol does not actually handle the Correctness and completeness of the data as what kind of data is being transmitted depends on what the application is trying to send.
+- `Fate Sharing`: means info (state) to maintain active virtual connection resides in the endpoints. So error that disrupts communication will also destroy the endpoints. (communication fate depends on the endpoints) `(implemented in TCP)`
+
+# Error Control
+- dealing errors that result due to hardware problems, natural radiation, being out of range in wireless networks etc
+- small no of bits are repaired by the network otherwise packet is retransmitted (NOT inside the network in IP)
+- `Best-Effort delivery` adopted by Frame Relay and IP : errors and gaps in transmission is allowed 
+- Errors checked using checksums and error-detected codes
+- In Best-Effort delivery sender can send information at a faster rate than the receiver : so `flow control` to slow down the sender (flow control : application layer)
+
+# Implementation
+- Protocol architecture : approach to implementation
+- Implementation Architecture : concepts to reality 
+
+## Layering Architecture
+- Communication split into layers : each layer responsible for part of the communication
+- Can change layer without disrupting other layers 
+- Protocol Layering concept (not the actual IP Model): Open Systems Interconnection Model (OSI) by ISO International Organization for Standardization (ISO)
+- Not all layers of OSI Model are implemented in network devices 
+
+## OSI Model
+- 7 Layer
+  End Hosts
+  1) Application : visible to user; most innovation in this layer
+  2) Presentation : encryption/decryption; format conversion; standard encodings for information
+  3) session : represent ongoing interactions b/w applications protocols provides: connection initiation and restart; check-pointing (saving work)
+  4) transport : provides flow of data between sessions
+  Networked Devices Below
+  5) network : where packets go (in packet networks like TCP/IP); addressing scheme for hosts and routing algorithms; 
+  6) data link : provide protocol to connect to neighbor (same medium); more than one neighbor: `multi-access network`
+  7) physical : phone line, fiber optic cables
+
+## Protocol Multiplexing; Demultiplexing and Encapsulation in Layers imPlememtaions
