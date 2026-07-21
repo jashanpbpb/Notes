@@ -72,7 +72,7 @@ different sender can be mixed together and pulled apart later, which is called '
 ## OSI Model (only conceptual not actually used)
   -- End Hosts -- 
 
-  1) Application : visible to user; most innovation in this layer
+  ?1) Application : visible to user; most innovation in this layer
   2) Presentation : encryption/decryption; format conversion; standard encodings for information
   3) session : represent ongoing interactions b/w applications protocols provides: connection initiation and restart; check-pointing (saving work)
   4) transport : provides flow of data between sessions (protocols: TCP/UDP)
@@ -86,4 +86,8 @@ different sender can be mixed together and pulled apart later, which is called '
 - `Protocol Multiplexing`: different protocols to coexist on the same infra. Allows multiple connections (instantiations) of the same protocol object to be used without being confused
 - `Identifier`: used to determine which protocol or stream of information belongs together
 - Protocol Identifier: field in `Link Layer` packets, to indicate which protocol is being used in link layer frame
-- `Protocol Data Unit`: 
+- `Protocol Data Unit (PDU)`: object, packet or message carried by a layer
+- N-1 layer treats Nth layer PDU as opaque (promises to not read content)
+- Each layer N-1 prepends header or sometimes trailer to incoming Nth layer PDU
+- Demux identifiers: Hardware Addr, IP Addr, Port numbers.
+- 
