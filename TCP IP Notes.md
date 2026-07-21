@@ -69,16 +69,21 @@ different sender can be mixed together and pulled apart later, which is called '
 - Protocol Layering concept (not the actual IP Model): Open Systems Interconnection Model (OSI) by ISO International Organization for Standardization (ISO)
 - Not all layers of OSI Model are implemented in network devices 
 
-## OSI Model
-- 7 Layer
-  End Hosts
+## OSI Model (only conceptual not actually used)
+  -- End Hosts -- 
+
   1) Application : visible to user; most innovation in this layer
   2) Presentation : encryption/decryption; format conversion; standard encodings for information
   3) session : represent ongoing interactions b/w applications protocols provides: connection initiation and restart; check-pointing (saving work)
-  4) transport : provides flow of data between sessions
-  Networked Devices Below
+  4) transport : provides flow of data between sessions (protocols: TCP/UDP)
+  -- Networked Devices Below --
+
   5) network : where packets go (in packet networks like TCP/IP); addressing scheme for hosts and routing algorithms; 
-  6) data link : provide protocol to connect to neighbor (same medium); more than one neighbor: `multi-access network`
+  6) data link : provide protocol to connect to neighbor (same medium); if more than one neighbor: `multi-access network`; handles `Frames`
   7) physical : phone line, fiber optic cables
 
-## Protocol Multiplexing; Demultiplexing and Encapsulation in Layers imPlememtaions
+##  Multiplexing; Demultiplexing and Encapsulation in Layers Implementations
+- `Protocol Multiplexing`: different protocols to coexist on the same infra. Allows multiple connections (instantiations) of the same protocol object to be used without being confused
+- `Identifier`: used to determine which protocol or stream of information belongs together
+- Protocol Identifier: field in `Link Layer` packets, to indicate which protocol is being used in link layer frame
+- `Protocol Data Unit`: 
