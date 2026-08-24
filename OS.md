@@ -37,6 +37,3 @@
   - Hard Real-Time : immediate action
   - Soft Real-Time : some delay is acceptable
 6) Distributed OS : multiple independent computers connected through a network (appear a single system)
-
-# System Services and System Calls
-- 

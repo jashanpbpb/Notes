@@ -38,7 +38,6 @@
   - ```c
     int i = 0;
     if (i > 10) {
-      // code
     }
   ```
 - nested if: means placing one if statement in another if
@@ -54,5 +53,5 @@
 - a class is a user defines day type that acts as a blueprint or template for creating objects.
 - like `struct` but with functions
 
-# Loops
-- for each (new in c++)
+## func overloading
+- same name, and body func but with diff parameters

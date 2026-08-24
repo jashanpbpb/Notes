@@ -25,6 +25,7 @@
 # request response cycle
 - Front-end <---> web (amazon.com) <----> server <----> database
 - what is inside the request:
+
   request: POST https://amazon.com/orders
   ```json
     {
@@ -34,7 +35,7 @@
           "name": "adidas shoes",
           "quantity": 1
         }
-      ],...
+      ]
     }
   ```
 - In the backend: (api)
@@ -102,10 +103,7 @@ IaaS Infrastructure:
   - `string[index]` -> char
   - `new String()` and `String()` -> value (without new keyword) used rarely
 
-# Undefined
-# Bool
-
-# Number 
+# Number:
   - Int accurate upto 15 characters
   - Float accurate upto 17 characters
 
@@ -119,7 +117,7 @@ IaaS Infrastructure:
 - define Array: `let arr = [1,2,3,4,5];`
 - Array constructor: `let arr2 = new Array('HTML', 'CSS', 'JS')`
 - methods:
-  - `arr.length`             => int length
+  - `arr.length`               => int length
   - `arr[index]`               => element
   - `arr.push(int element)`    => int length (of new array); adds element to the end of the list
   - `arr.unshift(int element)` => int length (of new array); adds element to the start of the list

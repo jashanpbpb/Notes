@@ -3,10 +3,10 @@
 - Protocol Suite: collection of related protocols.
 - Architecture / Reference Model: design the specifies how various protocols of protocol Suite relate to each other and
   divide up tasks
-- TCP/IP originates from ARM (ARPANET Reference Model) which was influenced by packet-switching.
+- TCP/IP originates from ARM (ARPANET Reference Model) which was further influenced by packet-switching.
 - TCP/IP architecture evolved from tech that solved interconnection of multiple different packet-switched networks
 (Gateway / Router used to achieve this)
-- as it interconnected networks was called catenet (as concatenated network) and later called inter-network
+- as it interconnected networks was called catenet (as in _concatenated network_) and later called inter-network
 
 # Architectural Principles
 - TCP/IP provides bases for Internet
@@ -15,22 +15,18 @@
 - primary goal: internet architecture should be able to interconnect multiple networks and multiple activities should be
   able to run simultaneously on the interconnected network.
 
-
-
 # Packets, Connections and Datagrams
-- Packet-Switching: dividing the data into 'chunks' (packets), sending through a network independently. Chunks from
-different sender can be mixed together and pulled apart later, which is called 'Multiplexing'.
+- Packet-Switching: dividing the data into 'chunks' (packets), sending through a network independently. Chunks from different sender can be mixed together and pulled apart later, which is called 'Multiplexing'.
 - Chunks can be moved from one network switch to another on way to destination.
 - Chunks are resilient to physical attacks as path of network can be changed. (unlike telephone networks)
 - Incoming packets are stored in _buffer memory_ or queue and processed first-come-first-serve (FCFS) also called First-in-First-out (FIFO) (simplest method of scheduling) 
 - Multiplexing types:
-  1)  statistical multiplexing 
+  1.  statistical multiplexing 
     - simplest
     - high utilization of traffic
     - low predictability
-  2)  time-division multiplexing 
-  3)  static multiplexing 
-  (reserve certain time and resource for each connection in case of both time-division and static multiplexing)
+  2.  time-division multiplexing
+  3.  static multiplexing (reserve certain time and resource for each connection in case of both time-division and static multiplexing.
 
 ## connection-oriented network:
   - like X.25 protocol
@@ -71,15 +67,14 @@ different sender can be mixed together and pulled apart later, which is called '
 
 ## OSI Model (only conceptual not actually used)
   -- End Hosts -- 
-
-  ?1) Application : visible to user; most innovation in this layer
+  1) Application : visible to user; most innovation in this layer
   2) Presentation : encryption/decryption; format conversion; standard encodings for information
   3) session : represent ongoing interactions b/w applications protocols provides: connection initiation and restart; check-pointing (saving work)
   4) transport : provides flow of data between sessions (protocols: TCP/UDP)
-  -- Networked Devices Below --
 
-  5) network : where packets go (in packet networks like TCP/IP); addressing scheme for hosts and routing algorithms; 
-  6) data link : provide protocol to connect to neighbor (same medium); if more than one neighbor: `multi-access network`; handles `Frames`
+  -- Networked Devices Below --
+  5) network : where packets go (in packet networks like TCP/IP); addressing scheme for hosts and routing algorithms; Protocol: IP 
+  6) data link : provide protocol to connect to neighbor (same medium); if more than one neighbor: `multi-access network`; handles `Frames`; Eg protocols : Ethernet, WiFi
   7) physical : phone line, fiber optic cables
 
 ##  Multiplexing; Demultiplexing and Encapsulation in Layers Implementations
@@ -90,4 +85,3 @@ different sender can be mixed together and pulled apart later, which is called '
 - N-1 layer treats Nth layer PDU as opaque (promises to not read content)
 - Each layer N-1 prepends header or sometimes trailer to incoming Nth layer PDU
 - Demux identifiers: Hardware Addr, IP Addr, Port numbers.
-- 
