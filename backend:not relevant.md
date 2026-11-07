@@ -2,19 +2,19 @@
 > Quiz platform: (Quiz Master)[https://quiz-master-with-users.onrender.com]
 
 # CHO:
-| lectures| topic|
-| -------------- | --------------- |
-| 1-4| js revision |
-| 5-8 |asysnc js|
-|9-11 |dom |
-| 12-14 |intro to backend|
-| 15-18 |npm and modules custom modules|
-|19-21  |file system modules (r/w)|
-|22-24 |understanding http/https|
-|25-28 |handling static pages with file stream|
-|29-32 |intro to express request lifecycle in express |
-|33-35 |intro to middleware |
-|36-38 |intro to multer disk storage|
+| lectures | topic                                         |
+|----------|-----------------------------------------------|
+| 1-4      | js revision                                   |
+| 5-8      | asysnc js                                     |
+| 9-11     | dom                                           |
+| 12-14    | intro to backend                              |
+| 15-18    | npm and modules custom modules                |
+| 19-21    | file system modules (r/w)                     |
+| 22-24    | understanding http/https                      |
+| 25-28    | handling static pages with file stream        |
+| 29-32    | intro to express request lifecycle in express |
+| 33-35    | intro to middleware                           |
+| 36-38    | intro to multer disk storage                  |
 
 
 # technologies to learn:

@@ -14,14 +14,14 @@
 # General Info
 - `Bjarne Stroustrup` (AT&T Bell labs (USA))
 - In 1979, C + Class -> (C with class); start of dev
-- In 1983, C + Class + other features/ OOP -> (C++) ; official name and first release
+- In 1983, C + Class + other features/ OOP -> C++ ; official name and first release
 - not the first lang to introduce OPP **(Simulation 67 / Simula67)**
 - c++ is an Object-Oriented Programming
 
 # c++
 - statically typed, compiled, supports OPP, case-sensitive, general-purpose
 - middle level language
-- c++ is a superset of C (c code is valid in c++)
+- c++ is a superset of C (c code is valid in c++ )
 
 # Basics
 - `Cout`: object used to print buffer to stdout
@@ -35,11 +35,6 @@
 
 - if else statement: 
   - executes one block if the condition is true otherwise it executes another block
-  - ```c
-    int i = 0;
-    if (i > 10) {
-    }
-  ```
 - nested if: means placing one if statement in another if
 - else if ladder: used when multiple conditions needed to be checked.
 
@@ -53,5 +48,16 @@
 - a class is a user defines day type that acts as a blueprint or template for creating objects.
 - like `struct` but with functions
 
-## func overloading
-- same name, and body func but with diff parameters
+# Friend Class
+- A friend class can access private and protected members of other classes in which it is declared as a friend.
+- friendship is not mutual. If class A is a friend of B, then B doesn't become a friend of A automatically.
+- declare a friend class in C++ by using the friend keyword: friend class fn_name.
+
+
+## evaluation sylla
+- class and obj
+- static member and functions
+- contructor and destructor
+- friend func and class
+- operator overloading 
+- obj passin
