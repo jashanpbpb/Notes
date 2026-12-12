@@ -21,8 +21,12 @@
 [generic-linklist](generic-linklist)
 [csv parser](csv_parser.md)
 
-# Book Notes
+# General Notes
 [TCP IP Notes](TCP IP Notes.md)
+[computer-networks](computer-networks)
+[DWC-imp-ques](DWC-imp-ques)
+[OS - IMP ques ](os-ques)
 
 # Linux Utils
 [linux-programs](programs)
+
